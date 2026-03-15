@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Off-Camp Real Estate Solutions | Benin City</title>
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --deep-blue: #0a2540;       /* trustworthy dark blue */
+      --gold: #d4af37;            /* premium gold */
+      --white: #ffffff;
+      --off-white: #f8fafc;
+      --gray-light: #eef2f6;
+      --text-dark: #1e2b3a;
+      --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+      --shadow-hover: 0 25px 35px -12px rgba(0,0,0,0.15);
+      --transition: all 0.25s ease;
+    }
+
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      background-color: var(--white);
+      color: var(--text-dark);
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* navigation */
+    .navbar {
+      background-color: var(--white);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(8px);
+      background-color: rgba(255,255,255,0.9);
+    }
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--deep-blue);
+    }
+    .logo span {
+      color: var(--gold);
+      font-weight: 400;
+    }
+    .nav-menu {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+    .nav-menu a {
+      text-decoration: none;
+      font-weight: 500;
+      color: var(--deep-blue);
+      transition: var(--transition);
+      font-size: 1rem;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+    }
+    .nav-menu a:hover {
+      border-bottom-color: var(--gold);
+      color: var(--gold);
+    }
+    .hamburger {
+      display: none;
+      font-size: 2rem;
+      background: none;
+      border: none;
+      color: var(--deep-blue);
+      cursor: pointer;
+    }
+
+    /* buttons */
+    .btn {
+    display: inline-block;
+    background-color: var(--deep-blue);
+    color: white;
+    font-weight: 600;
+    padding: 14px 36px;
+    border-radius: 60px;
+    text-decoration: none;
+    transition: var(--transition);
+    border: 2px solid transparent;
+    box-shadow: var(--shadow-sm);
+    letter-spacing: 0.3px;
+    }
+    .btn-gold {
+    background-color: var(--gold);
+    color: var(--deep-blue);
+    border: 2px solid var(--gold);
+    }
+    .btn-gold:hover {
+    background-color: transparent;
+    color: var(--gold);
+    border-color: var(--gold);
+    }
+    .btn-outline {
+    background-color: transparent;
+    color: var(--deep-blue);
+    border: 2px solid var(--deep-blue);
+    margin-left: 16px;
+    }
+    .btn-outline:hover {
+    background-color: var(--deep-blue);
+    color: white;
+    }
+    .btn:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    }
+
+    /* hero */
+    .hero {
+    background: linear-gradient(80deg, rgba(10,37,64,0.75), rgba(10,37,64,0.4)), url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1400&auto=format&fit=crop') center/cover no-repeat;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    color: white;
+    margin-top: -80px; 
+    padding-top: 80px;
+    }
+    .hero-content {
+    max-width: 700px;
+    }
+    .hero h1 {
+    font-size: 3.8rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    }
+    .hero h1 i {
+    color: var(--gold);
+    font-style: normal;
+    }
+    .hero p {
+    font-size: 1.25rem;
+    margin-bottom: 2.5rem;
+    opacity: 0.95;
+    max-width: 600px;
+    }
+    .hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    }
+
+    /* section headings */
+    .section-heading {
+    text-align: center;
+    margin-bottom: 56px;
+    }
+    .section-heading h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--deep-blue);
+    }
+    .section-heading .gold-underline {
+    height: 4px;
+    width: 70px;
+    background: var(--gold);
+    margin: 16px auto 0;
+    border-radius: 4px;
+    }
+
+    /* cards */
+    .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+    }
+    .service-card, .property-card, .testimonial-card, .choose-card {
+    background: white;
+    border-radius: 24px;
+    padding: 32px 24px;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    border: 1px solid rgba(0,0,0,0.02);
+    }
+    .service-card:hover, .property-card:hover, .testimonial-card:hover {
+    transform: translateY(-12px);
+    box-shadow: var(--shadow-hover);
+    }
+    .service-card i {
+    font-size: 2.5rem;
+    color: var(--gold);
+    margin-bottom: 24px;
+    }
+    .service-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+    color: var(--deep-blue);
+    }
+
+    /* about section */
+    .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+    }
+    .testimonial-snippet {
+    background: var(--gray-light);
+    padding: 36px;
+    border-radius: 36px;
+    position: relative;
+    border-left: 6px solid var(--gold);
+    }
+    .testimonial-snippet i {
+    color: var(--gold);
+    font-size: 2.5rem;
+    opacity: 0.3;
+    margin-bottom: 8px;
+    }
+    .testimonial-snippet p {
+    font-size: 1.4rem;
+    font-weight: 500;
+    line-height: 1.4;
+    }
+
+    /* property cards */
+    .property-card {
+    padding: 0 0 24px 0;
+    overflow: hidden;
+    }
+    .property-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 24px 24px 0 0;
+    }
+    .property-details {
+    padding: 20px 20px 0;
+    }
+    .property-type {
+    color: var(--gold);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.85rem;
+    }
+    .property-details h4 {
+    font-size: 1.4rem;
+    margin: 8px 0;
+    }
+    .property-meta {
+    display: flex;
+    gap: 16px;
+    color: #5b6f82;
+    font-size: 0.95rem;
+    margin: 16px 0;
+    }
+    .property-meta i {
+    color: var(--gold);
+    width: 20px;
+    }
+    .price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--deep-blue);
+    margin: 16px 0 8px;
+    }
+    .btn-details {
+    display: block;
+    background: var(--deep-blue);
+    color: white;
+    text-align: center;
+    padding: 14px;
+    border-radius: 0 0 24px 24px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+    margin-top: 16px;
+    }
+    .btn-details:hover {
+    background: var(--gold);
+    color: var(--deep-blue);
+    }
+
+    /* why choose us grid */
+    .choose-card {
+    text-align: center;
+    }
+    .choose-card i {
+    font-size: 2.2rem;
+    color: var(--gold);
+    margin-bottom: 20px;
+    }
+
+    /* testimonial stars */
+    .stars {
+    color: #fbbf24;
+    margin: 16px 0 8px;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    }
+    .testimonial-card p {
+    font-style: italic;
+    }
+
+    /* contact section */
+    .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    background: var(--off-white);
+    border-radius: 48px;
+    padding: 48px;
+    }
+    .contact-info i {
+    color: var(--gold);
+    width: 28px;
+    margin-right: 12px;
+    }
+    .contact-info p {
+    margin: 24px 0;
+    font-size: 1.1rem;
+    }
+    .contact-form input, .contact-form textarea {
+    width: 100%;
+    padding: 16px 20px;
+    border: 1px solid #dbe1e8;
+    border-radius: 40px;
+    margin-bottom: 20px;
+    font-family: inherit;
+    transition: var(--transition);
+    }
+    .contact-form input:focus, .contact-form textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(212,175,55,0.2);
+    }
+    .contact-form textarea {
+    border-radius: 32px;
+    resize: vertical;
+    }
+    .map-container {
+    margin-top: 32px;
+    border-radius: 32px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    height: 240px;
+    }
+    .map-container iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    }
+
+    /* social links */
+    .social-links {
+    display: flex;
+    gap: 28px;
+    margin: 32px 0;
+    }
+    .social-links a {
+    color: var(--deep-blue);
+    font-size: 2rem;
+    transition: var(--transition);
+    }
+    .social-links a:hover {
+    color: var(--gold);
+    transform: scale(1.1);
+    }
+
+    /* footer */
+    .footer {
+    background: var(--deep-blue);
+    color: white;
+    padding: 48px 0 24px;
+    margin-top: 64px;
+    }
+    .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.5fr;
+    gap: 40px;
+    }
+    .footer-logo {
+    font-size: 2rem;
+    font-weight: 700;
+    color: white;
+    }
+    .footer-logo span {
+    color: var(--gold);
+    }
+    .footer a {
+    color: #cbd5e1;
+    text-decoration: none;
+    transition: var(--transition);
+    }
+    .footer a:hover {
+    color: var(--gold);
+    }
+    .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    }
+    .social-footer i {
+    font-size: 1.5rem;
+    margin-right: 16px;
+    }
+    .copyright {
+    text-align: center;
+    border-top: 1px solid #1e3a5f;
+    padding-top: 32px;
+    margin-top: 48px;
+    color: #9aaebf;
+    }
+
+    /* responsiveness */
+    @media (max-width: 900px) {
+    .nav-menu {
+        display: none;
+        flex-direction: column;
+        background: white;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        padding: 24px;
+        box-shadow: 0 30px 40px rgba(0,0,0,0.05);
+        gap: 1.5rem;
+        align-items: flex-start;
+    }
+    .nav-menu.active {
+        display: flex;
+    }
+    .hamburger {
+        display: block;
+    }
+    .hero h1 {
+        font-size: 2.8rem;
+    }
+    .about-grid, .contact-grid, .footer-grid {
+        grid-template-columns: 1fr;
+    }
+    .hero-buttons .btn {
+        width: 100%;
+        margin: 0 0 8px 0;
+    }
+    .btn-outline {
+        margin-left: 0;
+    }
+    }
+
+    @media (max-width: 480px) {
+    .container {
+        padding: 0 20px;
+    }
+    .hero h1 {
+        font-size: 2.3rem;
+    }
+    .section-heading h2 {
+        font-size: 2rem;
+    }
+    }
+  </style>
+</head>
+<body>
+  <!-- navigation -->
+  <nav class="navbar">
+    <div class="container nav-wrapper">
+      <div class="logo">OFF-CAMP<span>.</span></div>
+      <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+      <div class="nav-menu" id="navMenu">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#properties">Properties</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- hero section -->
+  <section id="home" class="hero">
+    <div class="container hero-content">
+      <h1>Find Your Perfect Property <i>in Benin City</i>, Stress-Free.</h1>
+      <p>Off-Camp Real Estate Solutions specializes in safe, verified accommodation for students and professionals. We make property transactions smooth with exceptional service.</p>
+      <div class="hero-buttons">
+        <a href="#properties" class="btn btn-gold">View Available Properties</a>
+        <a href="#contact" class="btn btn-outline">Contact Us Today</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- about section + testimonial snippet -->
+  <section id="about" class="container" style="padding: 100px 0;">
+    <div class="section-heading">
+      <h2>About Off-Camp</h2>
+      <div class="gold-underline"></div>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p style="font-size: 1.2rem; margin-bottom: 24px;">We are committed to making property transactions seamless — providing verified accommodations, student housing, and professional real estate solutions across Benin City. Trust, professionalism, hospitality, and proven results define every interaction.</p>
+        <div style="margin-top: 36px; background: var(--gray-light); padding: 28px; border-radius: 32px;">
+          <i class="fas fa-quote-left" style="color: var(--gold); font-size: 2rem; opacity: 0.5;"></i>
+          <p style="font-size: 1.3rem; font-weight: 500;">“It was awesome! The hospitality, customer service, and results are top notch. They deserve so much recognition.”</p>
+          <p style="margin-top: 16px;">— Chinedu O., Client</p>
+        </div>
+      </div>
+      <div style="background: var(--deep-blue); border-radius: 48px; padding: 40px; color: white;">
+        <i class="fas fa-medal" style="font-size: 3rem; color: var(--gold); margin-bottom: 24px;"></i>
+        <h3 style="font-size: 2rem; margin-bottom: 16px;">10+ years of local trust</h3>
+        <p>We've helped thousands of students and professionals find their ideal homes and offices. Every deal is handled with integrity and speed.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- services section -->
+  <section id="services" style="background: var(--off-white); padding: 100px 0;">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Our Services</h2>
+        <div class="gold-underline"></div>
+      </div>
+      <div class="card-grid">
+        <div class="service-card"><i class="fas fa-user-graduate"></i><h3>Student accommodation</h3><p>Safe, secure hostels and flats near UNIBEN & Igbinedion, with flexible payment plans.</p></div>
+        <div class="service-card"><i class="fas fa-briefcase"></i><h3>Professional housing & offices</h3><p>Modern apartments and office spaces for working professionals and small businesses.</p></div>
+        <div class="service-card"><i class="fas fa-check-circle"></i><h3>Verified property listings</h3><p>Every listing is vetted, no scams, no hidden surprises — just genuine properties.</p></div>
+        <div class="service-card"><i class="fas fa-map-signs"></i><h3>Stress‑free guidance</h3><p>From viewing to signing, we guide you personally, saving time and money.</p></div>
+        <div class="service-card"><i class="fas fa-tags"></i><h3>Discounts & promotions</h3><p>Exclusive client discounts, early-bird offers, and referral bonuses year-round.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- property listings -->
+  <section id="properties" class="container" style="padding: 100px 0;">
+    <div class="section-heading">
+      <h2>Available Properties</h2>
+      <div class="gold-underline"></div>
+    </div>
+    <div class="card-grid">
+      <!-- card 1 -->
+      <div class="property-card">
+        <img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=600&h=400&fit=crop" alt="student hostel" loading="lazy">
+        <div class="property-details">
+          <span class="property-type"><i class="fas fa-bed"></i> Student housing</span>
+          <h4>Ekpan student lodge</h4>
+          <div class="property-meta"><i class="fas fa-location-dot"></i> Ekosodin <i class="fas fa-vector-square"></i> 4-bed</div>
+          <div class="price">₦350,000 <span style="font-size: 1rem; font-weight: 400;">/year</span></div>
+        </div>
+        <a href="#" class="btn-details">View details <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <!-- card 2 -->
+      <div class="property-card">
+        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=600&h=400&fit=crop" alt="office space" loading="lazy">
+        <div class="property-details">
+          <span class="property-type"><i class="fas fa-building"></i> Office space</span>
+          <h4>GRA executive suite</h4>
+          <div class="property-meta"><i class="fas fa-location-dot"></i> GRA Benin <i class="fas fa-vector-square"></i> 120m²</div>
+          <div class="price">₦2.5M <span style="font-size: 1rem;">/year</span></div>
+        </div>
+        <a href="#" class="btn-details">View details <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <!-- card 3 -->
+      <div class="property-card">
+        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&h=400&fit=crop" alt="modern apartment" loading="lazy">
+        <div class="property-details">
+          <span class="property-type"><i class="fas fa-home"></i> 2-bed flat</span>
+          <h4>Boundary road apartment</h4>
+          <div class="property-meta"><i class="fas fa-location-dot"></i> Ekosodin <i class="fas fa-vector-square"></i> 2-bed</div>
+          <div class="price">₦1.2M <span style="font-size: 1rem;">/year</span></div>
+        </div>
+        <a href="#" class="btn-details">View details <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- why choose us -->
+  <section style="background: var(--deep-blue); color: white; padding: 100px 0;">
+    <div class="container">
+      <div class="section-heading">
+        <h2 style="color: white;">Why choose us</h2>
+        <div class="gold-underline"></div>
+      </div>
+      <div class="card-grid">
+        <div class="choose-card" style="background: #15355e;"><i class="fas fa-chart-line"></i><h3>Proven results</h3><p>95% client satisfaction, hundreds of successful transactions.</p></div>
+        <div class="choose-card" style="background: #15355e;"><i class="fas fa-shield-alt"></i><h3>Verified & safe</h3><p>Every property inspected, documents checked.</p></div>
+        <div class="choose-card" style="background: #15355e;"><i class="fas fa-handshake"></i><h3>Transparent service</h3><p>No hidden fees, clear contracts.</p></div>
+        <div class="choose-card" style="background: #15355e;"><i class="fas fa-headset"></i><h3>Excellent support</h3><p>We're available even after you move in.</p></div>
+        <div class="choose-card" style="background: #15355e;"><i class="fas fa-spa"></i><h3>Stress‑free process</h3><p>From search to keys – we handle the work.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- testimonials -->
+  <section class="container" style="padding: 100px 0;">
+    <div class="section-heading">
+      <h2>Client love</h2>
+      <div class="gold-underline"></div>
+    </div>
+    <div class="card-grid">
+      <div class="testimonial-card">
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p>“My experience with this real estate company was amazing. I got a 20% discount on a land sale. Thank you Off-Camp Solutions.”</p>
+        <p style="margin-top: 16px; font-weight: 600;">— Efe J.</p>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p>“They found me a student flat in 2 days! Safe, clean, and great price. The team is super helpful.”</p>
+        <p style="margin-top: 16px; font-weight: 600;">— Amina S.</p>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p>“Professional from start to finish. They made renting an office stress-free. Highly recommended.”</p>
+        <p style="margin-top: 16px; font-weight: 600;">— Mr. Osagie</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- contact & location -->
+  <section id="contact" style="padding: 0 0 100px 0;">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Get in touch</h2>
+        <div class="gold-underline"></div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3 style="font-size: 1.8rem; color: var(--deep-blue);">Off-Camp Real Estate Solutions</h3>
+          <p><i class="fas fa-location-dot"></i> 9 Evbagharu Crescent, Boundary, Ekosodin, Benin City 300001, Edo State</p>
+          <p><i class="fas fa-phone-alt"></i> 0902 664 3482</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          </div>
+          <div class="map-container">
+            <iframe src="https://maps.google.com/maps?q=9%20Evbagharu%20Crescent%20Benin%20City%20Nigeria&output=embed" allowfullscreen loading="lazy"></iframe>
+          </div>
+        </div>
+        <div class="contact-form">
+          <form id="inquiryForm">
+            <input type="text" placeholder="Your name" required>
+            <input type="email" placeholder="Email address" required>
+            <textarea rows="4" placeholder="I'm looking for... (student flat, office, etc.)" required></textarea>
+            <button type="submit" class="btn btn-gold" style="border: none; cursor: pointer;">Send message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">OFF-CAMP<span>.</span></div>
+          <p style="margin: 24px 0; color: #b6c8db;">Your trusted real estate partner in Benin City. Verified properties, stress‑free service.</p>
+        </div>
+        <div>
+          <h4 style="color: white; margin-bottom: 20px;">Quick links</h4>
+          <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#properties">Properties</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </div>
+        <div>
+          <h4 style="color: white; margin-bottom: 20px;">Connect</h4>
+          <div class="social-footer">
+            <a href="#"><i class="fab fa-facebook"></i> Facebook</a><br>
+            <a href="#"><i class="fab fa-instagram"></i> Instagram</a><br>
+            <a href="#"><i class="fab fa-tiktok"></i> TikTok</a>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">
+        © 2025 Off-Camp Real Estate Solutions — Premium service, locally trusted.
+      </div>
+    </div>
+  </footer>
+
+  <!-- advanced javascript -->
+  <script>
+    (function() {
+      // mobile menu toggle
+      const hamburger = document.getElementById('hamburger');
+      const navMenu = document.getElementById('navMenu');
+      hamburger.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+      });
+
+      // smooth scroll for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const href = this.getAttribute('href');
+          if (href === "#" || href === "") return;
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            // close mobile menu if open
+            navMenu.classList.remove('active');
+          }
+        });
+      });
+
+      // contact form (prevent default & show success alert)
+      const form = document.getElementById('inquiryForm');
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Thank you! Your message has been sent. Off-Camp will respond within 24 hours.');
+        form.reset();
+      });
+
+      // navbar background on scroll (optional subtle change)
+      window.addEventListener('scroll', function() {
+        const navbar = document.querySelector('.navbar');
+        if (window.scrollY > 50) {
+          navbar.style.background = 'rgba(255,255,255,0.98)';
+          navbar.style.boxShadow = '0 6px 18px rgba(0,0,0,0.05)';
+        } else {
+          navbar.style.background = 'rgba(255,255,255,0.9)';
+          navbar.style.boxShadow = '0 4px 20px rgba(0,0,0,0.02)';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
